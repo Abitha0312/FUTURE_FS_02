@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadFlow CRM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Login Page -->
+    <section id="loginPage" class="login-page">
+        <div class="login-card">
+            <h1>LeadFlow</h1>
+            <p>Client Lead Management System</p>
+
+            <form id="loginForm">
+                <input type="text" id="username" placeholder="Admin username" required>
+                <input type="password" id="password" placeholder="Admin password" required>
+                <button type="submit">Login</button>
+                <p id="loginMessage"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboardPage" class="dashboard hidden">
+
+        <aside class="sidebar">
+            <h2>LeadFlow</h2>
+            <p>CRM Dashboard</p>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+            </nav>
+
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage your clients and leads</p>
+                </div>
+                <span class="admin-label">Admin</span>
+            </header>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Leads</p>
+                    <h2 id="totalLeads">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>New Leads</p>
+                    <h2 id="newLeads">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Contacted</p>
+                    <h2 id="contactedLeads">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Converted</p>
+                    <h2 id="convertedLeads">0</h2>
+                </div>
+            </div>
+
+            <section class="lead-section">
+                <div class="section-header">
+                    <h2>Manage Leads</h2>
+                    <button id="showFormBtn">+ Add New Lead</button>
+                </div>
+
+                <form id="leadForm" class="lead-form hidden">
+                    <h3>Add New Lead</h3>
+
+                    <input type="text" id="leadName" placeholder="Client Name" required>
+                    <input type="email" id="leadEmail" placeholder="Email Address" required>
+                    <input type="text" id="leadPhone" placeholder="Phone Number">
+                    <input type="text" id="leadSource" placeholder="Lead Source (e.g. Website)">
+                    <textarea id="leadNotes" placeholder="Notes"></textarea>
+                    <label for="followUpDate">Follow-up Date</label>
+                    <input type="date" id="followUpDate">
+
+                    <button type="submit">Save Lead</button>
+                    <button type="button" id="cancelFormBtn" class="cancel-btn">Cancel</button>
+                </form>
+
+                <input type="text" id="searchInput" class="search-input"
+                    placeholder="Search leads by name or email...">
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Source</th>
+    <th>Notes</th>
+    <th>Follow-up Date</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+                        </thead>
+                        <tbody id="leadsTableBody">
+                            <tr>
+                                <td colspan="5">No leads available yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
